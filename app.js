@@ -17,43 +17,12 @@ const bars=(list,el)=>el.innerHTML=list.map(r=>`
 bars(SWAP.before, document.getElementById("beforeList"));
 bars(SWAP.after,  document.getElementById("afterList"));
 
-/* ── testimonial carousel ────────────────────── */
-const T = [
-  { q:"My list ended at #22 with a 61% chance of any seat and I had no idea. The simulator showed it; I added six safe options at the bottom and went into Round 1 at 96%. I'd never have worked that out on a spreadsheet.",
-    n:"Aditya S.", r:"JEE Main · AIR 21,400 · Patna", a:"AS" },
-  { q:"My EWS certificate was from the wrong financial year and nobody told me. jeeneetrank caught it eleven days before Round 2 reporting.",
-    n:"Riya K.", r:"NEET UG · AIR 44,900 · Nagpur", a:"RK" },
-  { q:"We paid ₹499 instead of ₹40,000 to a consultant, and the fee-and-bond breakdown was the first honest number anyone gave us.",
-    n:"Mahesh J.", r:"Parent · Coimbatore", a:"MJ" },
-];
-const star = '<svg viewBox="0 0 24 24" fill="#171717" class="h-3.5 w-3.5"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
-document.getElementById("stars").innerHTML = star.repeat(5);
-const $q=document.getElementById("tQuote"), $who=document.getElementById("tWho"),
-      $dots=document.getElementById("dots");
-let ti = 0;
-function paint(i){
-  const t=T[i];
-  $q.textContent = '“' + t.q + '”';
-  document.getElementById("tName").textContent = t.n;
-  document.getElementById("tRole").textContent = t.r;
-  document.getElementById("tAv").textContent = t.a;
-  $dots.innerHTML = T.map((_,k)=>`<button data-i="${k}" aria-label="Testimonial ${k+1}"
-    class="h-1.5 rounded-full transition-all duration-500 ease-smooth ${k===i?'w-5 bg-neutral-900':'w-1.5 bg-neutral-300'}"></button>`).join("");
-  $dots.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ti=+b.dataset.i;swap();}));
-}
-function swap(){
-  $q.classList.remove("on"); $who.classList.remove("on");
-  setTimeout(()=>{ paint(ti); $q.classList.add("on"); $who.classList.add("on"); }, 220);
-}
-paint(0);
-setInterval(()=>{ ti=(ti+1)%T.length; swap(); }, 6000);
-
 /* ── pricing toggle ──────────────────────────── */
 const PLANS={
   jee:{ price:"₹499", note:"Covers the whole JoSAA + CSAB cycle. Not a subscription.",
         rounds:"Round-by-round freeze / float / slide calls",
         free:"Fee and placement details on every college" },
-  neet:{ price:"₹699", note:"Covers AIQ, state, deemed and mop-up rounds. Not a subscription.",
+  neet:{ price:"₹699", note:"NEET UG 2027: AIQ, deemed and mop-up rounds. The NEET predictor is in the works; join the list to hear first.",
         rounds:"Round-by-round freeze / upgrade / mop-up calls",
         free:"Fee, bond and total-cost details on every college" }
 };

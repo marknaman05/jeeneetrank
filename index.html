@@ -12,13 +12,17 @@
 <meta property="og:url" content="https://jeeneetrank.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jeeneetrank.com/og.png">
+<meta property="og:site_name" content="jeeneetrank">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "jeeneetrank", "url": "https://jeeneetrank.com/", "logo": "https://jeeneetrank.com/apple-touch-icon.png"}, {"@context": "https://schema.org", "@type": "WebSite", "name": "jeeneetrank", "url": "https://jeeneetrank.com/"}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is this, really?", "acceptedAnswer": {"@type": "Answer", "text": "We backtest every season: fit the model on the years before, predict the new one, then score it against what JoSAA published. On 2025 the Brier score was 0.116 (0 is perfect, 0.25 is a coin flip). Nobody else in this category shows you their error rate."}}, {"@type": "Question", "name": "Where does the data come from?", "acceptedAnswer": {"@type": "Answer", "text": "JoSAA's official round-wise opening and closing ranks for every year since 2016. The same public source everyone uses; the difference is entirely in what we do with it. NEET (MCC) and state counselling are being added one body at a time."}}, {"@type": "Question", "name": "Will I get calls from colleges?", "acceptedAnswer": {"@type": "Answer", "text": "Not from us. We don't sell, share or broker your contact details, and we take no money from any college. That is the whole reason there is a price on this page."}}, {"@type": "Question", "name": "Do you cover state counselling?", "acceptedAnswer": {"@type": "Answer", "text": "Central counselling first, done properly. State bodies are added one at a time with their full quota rules modelled — not scraped cutoffs with the reservation logic guessed at. We'd rather cover three states honestly than thirty badly."}}, {"@type": "Question", "name": "Is this the same as a counselling consultant?", "acceptedAnswer": {"@type": "Answer", "text": "No. We give you the maths and the deadlines; you submit everything yourself on the official portal. We will never offer to arrange a seat, and you should walk away from anyone who does."}}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
 <style>
 /* Paper-and-ink system: one committed light stage, painted explicitly. */
 :root{color-scheme:light}
@@ -76,11 +80,12 @@ details[open] .chev{transform:rotate(180deg)}
       <a href="#problem" class="transition-colors hover:text-neutral-900">Why</a>
       <a href="#simulator" class="transition-colors hover:text-neutral-900">Simulator</a>
       <a href="#rounds" class="transition-colors hover:text-neutral-900">Round alerts</a>
+      <a href="cutoffs.html" class="transition-colors hover:text-neutral-900">Cutoffs</a>
       <a href="#pricing" class="transition-colors hover:text-neutral-900">Pricing</a>
       <a href="#session" class="transition-colors hover:text-neutral-900">1:1 session</a>
     </nav>
     <a href="book.html" class="hidden rounded-sm border border-neutral-800 px-4 py-2 text-[14px] text-neutral-800 transition-colors duration-500 ease-smooth hover:bg-neutral-50 sm:inline-block">Book 1:1</a>
-    <a href="#predictor" class="rounded-sm bg-neutral-800 px-4 py-2 text-[14px] text-white transition-colors duration-500 ease-smooth hover:bg-neutral-900">Predict free</a>
+    <a href="#predictor" class="btn-accent rounded-sm px-4 py-2 text-[14px] text-white transition-colors duration-500 ease-smooth">Predict free</a>
   </div>
 </header>
 
@@ -89,12 +94,11 @@ details[open] .chev{transform:rotate(180deg)}
 <!-- ═════ HERO ═════ -->
 <section class="relative overflow-hidden border-b border-neutral-100">
   <div class="pointer-events-none absolute inset-0 osui-graph-paper"></div>
+  <div class="hero-glow"></div>
   <div class="relative mx-auto max-w-content px-5 py-16 md:py-20">
 
     <div class="mx-auto max-w-2xl text-center">
-      <p class="mb-6 inline-block rounded-full border border-neutral-200 bg-white px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-500">
-        JoSAA · CSAB · MCC · State counselling
-      </p>
+      <a href="cutoffs.html" class="pill-new mb-6">New · JoSAA 2025 cutoffs for all 128 colleges →</a>
       <h1 class="font-serif text-[clamp(2.6rem,7vw,4.5rem)] leading-[1.08] text-neutral-900">
         Your rank is fixed.<br>Your <span class="annot">choice list</span> isn't.
       </h1>
@@ -102,10 +106,10 @@ details[open] .chev{transform:rotate(180deg)}
         Two students with the same rank end up in very different colleges — because of what was on their list, and in what order. Every other predictor hands you a list. We simulate the actual seat allotment on <em>your</em> order, tell you where you'll most likely land, and stay with you through every round until you're seated.
       </p>
       <div class="mt-8 flex flex-col items-center gap-3 md:flex-row md:justify-center">
-        <a href="#predictor" class="w-full rounded-sm bg-neutral-800 px-5 py-2.5 text-center text-[15px] text-white shadow-xl shadow-neutral-300/50 transition-colors duration-500 ease-smooth hover:bg-neutral-900 md:w-auto">Check your chances — free</a>
+        <a href="#predictor" class="btn-accent w-full rounded-sm px-5 py-2.5 text-center text-[15px] text-white transition-colors duration-500 ease-smooth md:w-auto">Check your chances — free</a>
         <a href="#simulator" class="w-full rounded-sm border border-neutral-800 bg-white px-5 py-2.5 text-center text-[15px] text-neutral-800 transition-colors duration-500 ease-smooth hover:bg-neutral-50 md:w-auto">See the simulator</a>
       </div>
-      <p class="mt-6 text-[13px] text-neutral-500">We never sell your phone number to colleges.</p>
+      <div class="trust"><span><b>12,131</b> JoSAA seats</span><span><b>128</b> IITs, NITs, IIITs &amp; GFTIs</span><span><b>2,000</b> simulated seasons per seat</span><span>No sign-up, no phone number</span></div>
     </div>
 
     <!-- Browser mockup: the predictor's front door.  Submits to /predict. -->
@@ -135,7 +139,7 @@ details[open] .chev{transform:rotate(180deg)}
           <span class="mb-1.5 block text-[13px] font-medium text-neutral-900">Home state</span>
           <select name="state" id="heroState" required class="h-10 w-full rounded-md border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900"></select>
         </label>
-        <button class="h-10 rounded-sm bg-neutral-800 px-5 text-[14px] text-white transition-colors duration-500 ease-smooth hover:bg-neutral-900">See my seats →</button>
+        <button class="btn-accent h-10 rounded-sm px-5 text-[14px] text-white transition-colors duration-500 ease-smooth">See my seats →</button>
       </div>
       <p class="border-t border-neutral-100 px-5 py-3 font-mono text-[10px] leading-relaxed text-neutral-400">
         <span id="seatCount">12,131</span> JoSAA seats · 2016–2025 closing ranks · 2,000 simulated seasons per seat · runs in your browser, nothing is uploaded. Category ranks and JEE Advanced go on the next page.
@@ -177,11 +181,11 @@ details[open] .chev{transform:rotate(180deg)}
     <div>
       <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">How it works</p>
       <h2 class="font-serif text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.2] text-neutral-900">We run the allotment, not a spreadsheet</h2>
-      <p class="mt-4 max-w-xl text-[16px] leading-relaxed text-neutral-700">We execute the real seat-allocation algorithm against the real seat matrix, ten thousand times, across a distribution of how ranks move year to year. You get, at every position in your list, the probability that it's the seat you're allotted — and whether the list has enough safety at the bottom.</p>
+      <p class="mt-4 max-w-xl text-[16px] leading-relaxed text-neutral-700">We execute the real seat-allocation algorithm against the real seat matrix, two thousand times per seat, across a distribution of how closing ranks actually moved between 2016 and 2025. You get, at every position in your list, the probability that it's the seat you're allotted — and whether the list has enough safety at the bottom.</p>
       <dl class="mt-7 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-neutral-200 bg-neutral-200">
-        <div class="bg-white p-4"><dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">Seats modelled</dt><dd class="mt-1 font-serif text-[26px] leading-none text-neutral-900">61,400</dd></div>
-        <div class="bg-white p-4"><dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">Years of data</dt><dd class="mt-1 font-serif text-[26px] leading-none text-neutral-900">2018–25</dd></div>
-        <div class="bg-white p-4"><dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">Runs per list</dt><dd class="mt-1 font-serif text-[26px] leading-none text-neutral-900">10,000</dd></div>
+        <div class="bg-white p-4"><dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">Seats modelled</dt><dd class="mt-1 font-serif text-[26px] leading-none text-neutral-900">12,131</dd></div>
+        <div class="bg-white p-4"><dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">Years of data</dt><dd class="mt-1 font-serif text-[26px] leading-none text-neutral-900">2016–25</dd></div>
+        <div class="bg-white p-4"><dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">Runs per seat</dt><dd class="mt-1 font-serif text-[26px] leading-none text-neutral-900">2,000</dd></div>
       </dl>
     </div>
 
@@ -194,9 +198,9 @@ details[open] .chev{transform:rotate(180deg)}
         </div>
         <p class="font-mono text-[10px] text-neutral-500">simulate — choice-list-v3</p>
       </div>
-      <pre class="overflow-x-auto p-4 font-mono text-[11.5px] leading-[1.9] text-neutral-300"><span class="text-emerald-400">$</span> jnr simulate --list my-choices.json --runs 10000
-<span class="text-neutral-500">→</span> loading seat matrix ....... <span class="text-emerald-400">61,400 seats</span>
-<span class="text-neutral-500">→</span> rank drift model .......... <span class="text-emerald-400">2018–2025</span>
+      <pre class="overflow-x-auto p-4 font-mono text-[11.5px] leading-[1.9] text-neutral-300"><span class="text-emerald-400">$</span> jnr simulate --list my-choices.json --runs 2000
+<span class="text-neutral-500">→</span> loading seat matrix ....... <span class="text-emerald-400">12,131 seats</span>
+<span class="text-neutral-500">→</span> rank drift model .......... <span class="text-emerald-400">2016–2025</span>
 <span class="text-neutral-500">→</span> quota: home-state Bihar ... <span class="text-emerald-400">ok</span>
 
   #01  CSE, NIT Warangal ......... <span class="text-rose-400">6%</span>   ← where you land
@@ -209,7 +213,7 @@ details[open] .chev{transform:rotate(180deg)}
 <span class="text-neutral-500">→</span> advice .................... <span class="text-rose-400">add 3 safe seats at the bottom</span>
 <span class="text-emerald-400">$</span> <span class="caret"></span></pre>
       <div class="flex items-center justify-between border-t border-neutral-800 px-4 py-2">
-        <p class="font-mono text-[10px] text-neutral-500">10,000 runs · 1.8s</p>
+        <p class="font-mono text-[10px] text-neutral-500">2,000 runs · in your browser</p>
         <p class="font-mono text-[10px] text-emerald-400">● complete</p>
       </div>
     </div>
@@ -311,32 +315,57 @@ details[open] .chev{transform:rotate(180deg)}
           </div>
         </div>
       </div>
-      <p class="mt-4 text-center font-mono text-[10px] leading-relaxed text-neutral-400">Alerts on WhatsApp and push,<br>timed to your counselling body's calendar.</p>
+      <p class="mt-4 text-center font-mono text-[10px] leading-relaxed text-neutral-400">Round alerts on WhatsApp come with the Season Pass.<br>The freeze / float advisor is free in the predictor today.</p>
     </div>
   </div>
 </section>
 
-<!-- ═════ TESTIMONIALS ═════ -->
-<section class="border-b border-neutral-100 osui-dot-grid">
+<!-- ═════ ACCURACY ═════ -->
+<section id="accuracy" class="border-b border-neutral-100 osui-dot-grid">
   <div class="mx-auto max-w-content px-5 py-16 md:py-20">
     <div class="mx-auto max-w-2xl text-center">
-      <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">From last season</p>
-      <h2 class="font-serif text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.2] text-neutral-900">Students who stopped guessing</h2>
+      <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">Accuracy, on the record</p>
+      <h2 class="font-serif text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.2] text-neutral-900">We tested it on a season it had never seen</h2>
+      <p class="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-neutral-700">We fitted the model on closing ranks up to 2024, predicted every 2025 seat, then scored it against what JoSAA actually published. No other predictor tells you how often it's wrong.</p>
     </div>
+    <dl class="mx-auto mt-10 grid max-w-3xl gap-px overflow-hidden rounded-lg border border-neutral-200 bg-neutral-200 md:grid-cols-3">
+      <div class="bg-white p-5"><dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">Brier score · 2025 backtest</dt><dd class="mt-2 font-serif text-[40px] leading-none accent-text">0.116</dd><p class="mt-2 text-[13px] text-neutral-500">0 is perfect, 0.25 is a coin flip.</p></div>
+      <div class="bg-white p-5"><dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">Seasons of closing ranks</dt><dd class="mt-2 font-serif text-[40px] leading-none text-neutral-900">10</dd><p class="mt-2 text-[13px] text-neutral-500">Every JoSAA round, 2016 to 2025.</p></div>
+      <div class="bg-white p-5"><dt class="font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-400">Seats modelled</dt><dd class="mt-2 font-serif text-[40px] leading-none text-neutral-900">12,131</dd><p class="mt-2 text-[13px] text-neutral-500">Every institute, branch, quota and category.</p></div>
+    </dl>
+  </div>
+</section>
 
-    <figure class="mx-auto mt-10 max-w-2xl rounded-2xl border border-neutral-200 bg-white p-4 text-center md:p-8">
-      <div id="stars" class="mb-5 flex justify-center gap-1"></div>
-      <blockquote id="tQuote" class="fade on font-serif text-[clamp(1.15rem,2.4vw,1.6rem)] leading-[1.4] text-neutral-900"></blockquote>
-      <figcaption id="tWho" class="fade on mt-6 flex items-center justify-center gap-3">
-        <span id="tAv" class="grid h-10 w-10 place-items-center rounded-full bg-neutral-100 font-mono text-[12px] text-neutral-700"></span>
-        <div class="text-left">
-          <p id="tName" class="text-[14px] font-semibold text-neutral-900"></p>
-          <p id="tRole" class="font-mono text-[10px] text-neutral-400"></p>
-        </div>
-      </figcaption>
-      <div id="dots" class="mt-7 flex justify-center gap-2"></div>
-    </figure>
-    <p class="mt-5 text-center font-mono text-[10px] text-neutral-400">Illustrative — replace with real quotes before launch.</p>
+<!-- ═════ CUTOFFS ═════ -->
+<section id="cutoffs" class="border-b border-neutral-100">
+  <div class="mx-auto max-w-content px-5 py-16 md:py-20">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">Free · JoSAA 2025 cutoffs</p>
+        <h2 class="max-w-[24ch] font-serif text-[clamp(1.9rem,4vw,2.8rem)] leading-[1.2] text-neutral-900">Closing ranks for every college, branch and quota</h2>
+      </div>
+      <a href="cutoffs.html" class="rounded-sm border border-neutral-800 px-4 py-2 text-[14px] text-neutral-800 transition-colors duration-500 ease-smooth hover:bg-neutral-50">All 128 colleges →</a>
+    </div>
+    <p class="mt-8 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">Popular colleges</p>
+    <div class="linkgrid mt-3">
+      <a href="cutoff/iit-bombay.html">IIT Bombay<small>JEE Advanced</small></a>
+      <a href="cutoff/iit-delhi.html">IIT Delhi<small>JEE Advanced</small></a>
+      <a href="cutoff/nit-trichy.html">NIT Trichy<small>JEE Main</small></a>
+      <a href="cutoff/nit-surathkal.html">NIT Surathkal<small>JEE Main</small></a>
+      <a href="cutoff/nit-warangal.html">NIT Warangal<small>JEE Main</small></a>
+      <a href="cutoff/mnnit-allahabad.html">MNNIT Allahabad<small>JEE Main</small></a>
+      <a href="cutoff/iiit-allahabad.html">IIIT Allahabad<small>JEE Main</small></a>
+      <a href="cutoff/nit-calicut.html">NIT Calicut<small>JEE Main</small></a>
+    </div>
+    <p class="mt-6 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-400">By branch · by rank</p>
+    <div class="linkgrid mt-3">
+      <a href="cutoff/branch/computer-science.html">CSE &amp; AI at every college<small>branch</small></a>
+      <a href="cutoff/branch/electronics.html">ECE at every college<small>branch</small></a>
+      <a href="cutoff/branch/mechanical.html">Mechanical at every college<small>branch</small></a>
+      <a href="rank/10000.html">What rank 10,000 gets you<small>JEE Main</small></a>
+      <a href="rank/25000.html">What rank 25,000 gets you<small>JEE Main</small></a>
+      <a href="rank/50000.html">What rank 50,000 gets you<small>JEE Main</small></a>
+    </div>
   </div>
 </section>
 
@@ -394,9 +423,9 @@ details[open] .chev{transform:rotate(180deg)}
         <p class="mt-2 text-[14px] text-neutral-500">Better than every paid predictor we tested.</p>
         <ul class="mt-6 space-y-2.5 text-[15px] text-neutral-700">
           <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> Rank → probability for every eligible seat</li>
-          <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> The reasoning behind each number, shown</li>
-          <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> Cutoff history, 2018 onward</li>
-          <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> <span id="freeExtra">Fee and placement details on every college</span></li>
+          <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> Choice-list simulator: odds of landing at every position</li>
+          <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> Freeze / float round advisor and the AI Counsellor chat</li>
+          <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> <span id="freeExtra"><a href="cutoffs.html" class="underline underline-offset-2">Cutoffs for every college</a>, 2024 and 2025</span></li>
         </ul>
         <a href="#predictor" class="mt-7 block rounded-sm border border-neutral-800 px-4 py-2 text-center text-[15px] text-neutral-800 transition-colors duration-500 ease-smooth hover:bg-neutral-50">Start now</a>
       </div>
@@ -404,18 +433,18 @@ details[open] .chev{transform:rotate(180deg)}
       <div class="rounded-lg border border-neutral-900 p-4 md:p-6">
         <div class="flex items-center justify-between">
           <p class="text-[14px] font-semibold text-neutral-900">Season Pass</p>
-          <span class="rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 font-mono text-[10px] text-neutral-500">Until you're seated</span>
+          <span class="pill-new">Early access</span>
         </div>
         <p class="mt-3 flex items-baseline gap-2 font-serif text-[44px] leading-none text-neutral-900"><span id="price">₹499</span> <span class="font-sans text-[14px] font-normal text-neutral-400">one-time</span></p>
         <p id="planNote" class="mt-2 text-[14px] text-neutral-500">Covers the whole JoSAA + CSAB cycle. Not a subscription.</p>
         <ul class="mt-6 space-y-2.5 text-[15px] text-neutral-700">
-          <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> Choice-list builder: odds of landing at every position</li>
-          <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> Safety check and saved scenarios</li>
+          <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> Everything free, plus saved scenarios across devices</li>
           <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> <span id="paidRounds">Round-by-round freeze / float / slide calls</span></li>
           <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> Deadline alerts on WhatsApp</li>
           <li class="flex gap-2.5"><span class="text-neutral-900">✓</span> Document and eligibility pre-flight</li>
         </ul>
-        <a href="#waitlist" class="mt-7 block rounded-sm bg-neutral-800 px-4 py-2 text-center text-[15px] text-white transition-colors duration-500 ease-smooth hover:bg-neutral-900">Get the Season Pass</a>
+        <a href="#waitlist" class="btn-accent mt-7 block rounded-sm px-4 py-2 text-center text-[15px] text-white transition-colors duration-500 ease-smooth">Join the early-access list</a>
+        <p class="mt-3 text-center font-mono text-[10px] text-neutral-400">Opens before JoSAA 2027 counselling</p>
       </div>
     </div>
   </div>
@@ -431,9 +460,9 @@ details[open] .chev{transform:rotate(180deg)}
       </div>
       <div class="divide-y divide-neutral-100 border-y border-neutral-100">
         <details><summary class="flex items-center justify-between gap-4 py-4 text-[15px] font-semibold text-neutral-900">How accurate is this, really?<svg class="chev h-4 w-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p class="pb-4 text-[15px] leading-relaxed text-neutral-700">We publish a calibration scorecard after every season: what we predicted, what happened, where we were wrong. Nobody else in this category will show you their error rate. Ours is on the record.</p></details>
+          <p class="pb-4 text-[15px] leading-relaxed text-neutral-700">We backtest every season: fit the model on the years before, predict the new one, then score it against what JoSAA published. On 2025 the Brier score was 0.116 (0 is perfect, 0.25 is a coin flip). Nobody else in this category shows you their error rate.</p></details>
         <details><summary class="flex items-center justify-between gap-4 py-4 text-[15px] font-semibold text-neutral-900">Where does the data come from?<svg class="chev h-4 w-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p class="pb-4 text-[15px] leading-relaxed text-neutral-700">Official published seat matrices and round-wise allotment data from JoSAA, CSAB, MCC and the state counselling bodies. The same public source everyone uses — the difference is entirely in what we do with it.</p></details>
+          <p class="pb-4 text-[15px] leading-relaxed text-neutral-700">JoSAA's official round-wise opening and closing ranks for every year since 2016. The same public source everyone uses; the difference is entirely in what we do with it. NEET (MCC) and state counselling are being added one body at a time.</p></details>
         <details><summary class="flex items-center justify-between gap-4 py-4 text-[15px] font-semibold text-neutral-900">Will I get calls from colleges?<svg class="chev h-4 w-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <p class="pb-4 text-[15px] leading-relaxed text-neutral-700">Not from us. We don't sell, share or broker your contact details, and we take no money from any college. That is the whole reason there is a price on this page.</p></details>
         <details><summary class="flex items-center justify-between gap-4 py-4 text-[15px] font-semibold text-neutral-900">Do you cover state counselling?<svg class="chev h-4 w-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -449,18 +478,18 @@ details[open] .chev{transform:rotate(180deg)}
 <section id="waitlist" class="border-b border-neutral-100">
   <div class="mx-auto max-w-content px-5 py-16 md:py-20">
     <div class="mx-auto max-w-2xl rounded-2xl border border-neutral-200 p-4 text-center md:p-10">
-      <p class="mb-5 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">JoSAA counselling opens in</p>
+      <p class="mb-5 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">JoSAA 2027 counselling opens in about</p>
       <div id="countdown" class="mx-auto mb-9 flex max-w-sm justify-center gap-3"></div>
 
-      <h2 class="mx-auto max-w-[22ch] font-serif text-[clamp(1.8rem,3.6vw,2.5rem)] leading-[1.2] text-neutral-900">Get the free predictor the day results drop</h2>
-      <p class="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-neutral-700">Plus a plain-language walkthrough of your counselling body's rules. Nothing else, and no one else gets your address.</p>
+      <h2 class="mx-auto max-w-[22ch] font-serif text-[clamp(1.8rem,3.6vw,2.5rem)] leading-[1.2] text-neutral-900">Be first in when the Season Pass opens</h2>
+      <p class="mx-auto mt-4 max-w-xl text-[16px] leading-relaxed text-neutral-700">One email when JEE Main results are out, one when JoSAA opens, and first access to the Season Pass. Nothing else, and no one else gets your address. The countdown uses past years' start date; JoSAA announces the real one closer to the time.</p>
 
       <form id="nl" class="mx-auto mt-8 flex max-w-md flex-col gap-2.5 md:flex-row">
         <input type="email" name="email" required placeholder="you@email.com" aria-label="Email address"
           class="h-10 w-full rounded-md border border-neutral-200 bg-white px-3.5 text-[14px] text-neutral-900">
-        <button class="h-10 shrink-0 rounded-sm bg-neutral-800 px-5 text-[14px] text-white transition-colors duration-500 ease-smooth hover:bg-neutral-900">Notify me</button>
+        <button class="btn-accent h-10 shrink-0 rounded-sm px-5 text-[14px] text-white transition-colors duration-500 ease-smooth">Notify me</button>
       </form>
-      <p id="nlMsg" class="mt-3 text-[13px] text-neutral-500" hidden>Done — we'll email you when results are out.</p>
+      <p id="nlMsg" class="mt-3 text-[13px] text-neutral-500" hidden>Done. We'll email you when results are out and when the Season Pass opens.</p>
     </div>
   </div>
 </section>
@@ -470,7 +499,7 @@ details[open] .chev{transform:rotate(180deg)}
 <footer class="mx-auto max-w-content px-5 py-10">
   <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
     <p class="font-serif text-[19px] text-neutral-900">jeeneetrank<span class="text-neutral-400">.com</span></p>
-    <p class="max-w-xl text-[13px] leading-relaxed text-neutral-500">Advisory only. Always verify eligibility, quotas and your final option order on the official JoSAA, CSAB, MCC or state counselling portal before submitting. Not affiliated with NTA, JoSAA, MCC or any college. <a href="privacy.html" class="underline underline-offset-2">Privacy</a> · <a href="terms.html" class="underline underline-offset-2">Terms</a></p>
+    <p class="max-w-xl text-[13px] leading-relaxed text-neutral-500">Advisory only. Always verify eligibility, quotas and your final option order on the official JoSAA, CSAB, MCC or state counselling portal before submitting. Not affiliated with NTA, JoSAA, MCC or any college. <a href="predict.html" class="underline underline-offset-2">Predictor</a> · <a href="cutoffs.html" class="underline underline-offset-2">Cutoffs</a> · <a href="book.html" class="underline underline-offset-2">1:1 session</a> · <a href="privacy.html" class="underline underline-offset-2">Privacy</a> · <a href="terms.html" class="underline underline-offset-2">Terms</a></p>
   </div>
 </footer>
 
