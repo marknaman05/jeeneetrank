@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JoSAA rank predictor — jeeneetrank</title>
 <meta name="description" content="Every JoSAA seat you are eligible for, with an honest probability for your rank — simulated from 2016–2025 closing ranks, not a lookup table.">
-<link rel="canonical" href="https://jeeneetrank.com/predict">
+<link rel="canonical" href="https://jeeneetrank.com/predict.html">
+<meta name="theme-color" content="#171717">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jeeneetrank">
+<meta property="og:title" content="Free JoSAA rank predictor with real probabilities — jeeneetrank">
+<meta property="og:description" content="Every JoSAA seat you are eligible for, with an honest probability for your rank, simulated from 2016–2025 closing ranks. Free, runs in your browser.">
+<meta property="og:url" content="https://jeeneetrank.com/predict.html">
+<meta property="og:image" content="https://jeeneetrank.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "jeeneetrank JoSAA predictor", "url": "https://jeeneetrank.com/predict.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "description": "Simulates next season's JoSAA closing ranks for every IIT, NIT, IIIT and GFTI seat you are eligible for and reports your probability of admission, with a choice-list simulator and a freeze/float round advisor.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
 <style>
 :root{color-scheme:light}
 body{margin:0;background:#fff;color:#171717;font-family:Geist,ui-sans-serif,system-ui,sans-serif;letter-spacing:-0.025em;-webkit-font-smoothing:antialiased}
@@ -40,7 +52,8 @@ button.add[aria-pressed="true"]{background:#171717;color:#fff;border-color:#1717
       jeeneetrank<span class="text-neutral-400">.com</span>
     </a>
     <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-400">JoSAA predictor · free</span>
-    <a href="book.html" class="ml-auto hidden text-[13px] text-neutral-500 transition-colors hover:text-neutral-900 sm:inline">Book a 1:1 session</a>
+    <a href="cutoffs.html" class="ml-auto hidden text-[13px] text-neutral-500 transition-colors hover:text-neutral-900 sm:inline">College cutoffs</a>
+    <a href="book.html" class="hidden text-[13px] text-neutral-500 transition-colors hover:text-neutral-900 sm:inline">Book a 1:1 session</a>
     <a href="/#pricing" class="rounded-sm border border-neutral-800 px-4 py-2 text-[14px] text-neutral-800 transition-colors duration-500 ease-smooth hover:bg-neutral-50">Season Pass</a>
   </div>
 </header>
@@ -321,8 +334,10 @@ $("f").addEventListener("submit", e => { e.preventDefault(); run(); history.repl
 
 function fromQuery() {
   const q = new URLSearchParams(location.search);
+  // Prefill whatever came in (the cutoff pages send ?q=<college> and/or ?crl=),
+  // and run only once there is a rank.
+  for (const [k, v] of q) if ($(k) && k !== "list") $(k).value = v;
   if (!q.get("crl")) return;
-  for (const [k, v] of q) if ($(k)) $(k).value = v;
   syncCategory();
   if ($("state").value) run();
 }
