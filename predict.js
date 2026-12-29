@@ -53,13 +53,18 @@ const STATE_QUOTAS = { "Goa": "GO", "Jammu and Kashmir": "JK", "Ladakh": "LA" };
  *  - Quota: AI everywhere; HS at institutes in the home state, OS at the
  *    rest; GO / JK / LA only for candidates from those places.
  */
+const PAPER2 = /Bachelor of (Architecture|Planning)\)$/;
 function eligible(data, c) {
   const I = data.institutes, Q = data.quotas, C = data.categories, G = data.genders;
   const out = [];
   for (let s = 0; s < data.seats.length; s++) {
-    const [inst, , quota, cat, gender] = data.seats[s];
+    const [inst, prog, quota, cat, gender] = data.seats[s];
     const institute = I[inst];
     const isIIT = institute.type === "IIT";
+    // B.Arch / B.Plan outside the IITs close on JEE Main Paper 2 ranks, which
+    // are a different list from the CRL entered here; leave them out rather
+    // than compare the wrong numbers.
+    if (!isIIT && PAPER2.test(data.programs[prog])) continue;
     const mainRank = c.mainRank, advRank = c.advRank;
 
     const catName = C[cat];
