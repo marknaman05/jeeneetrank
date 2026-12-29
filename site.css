@@ -87,3 +87,6 @@
 .pg footer{border-top:1px solid var(--line-2);margin-top:64px;padding:28px 0 40px;font-size:13px;line-height:1.6;color:var(--muted)}
 .pg footer .wrap{display:grid;gap:12px}
 .pg .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font:10px "Geist Mono",monospace;letter-spacing:0;color:var(--muted);vertical-align:2px;margin-left:6px}
+
+/* utility the Tailwind build does not have yet */
+.items-end{align-items:flex-end}
