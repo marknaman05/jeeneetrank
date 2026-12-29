@@ -19,7 +19,11 @@ Python, managed with `uv` (`cd data && uv sync`).
 - `josaa/rounds.py` — per-round loosening (log final closing / round-r closing, 2018→) as quantiles, for the freeze/float advisor.
 - `josaa/export.py` — writes `site-data/josaa.json` (latest final-round seats + drift parameters + institute states) for the browser predictor.
 
-Yearly refresh: `uv run python josaa/scrape.py --years <year> && uv run python josaa/model.py && uv run python josaa/export.py`, then commit `site-data/josaa.json`.
+Yearly refresh: `uv run python josaa/scrape.py --years <year> && uv run python josaa/model.py && uv run python josaa/export.py`, then `python3 scripts/build_pages.py` and commit `site-data/josaa.json` with the regenerated pages.
+
+## Cutoff pages and sitemap (`scripts/build_pages.py`)
+
+Standard-library Python that turns `site-data/josaa.json` into static, indexable pages: `cutoffs.html` (hub), `cutoff/<college>.html` (every programme by category and quota, with last year alongside), `cutoff/branch/<family>.html` and `rank/<n>.html` (what a JEE Main rank got in the last final round). It also rewrites `sitemap.xml` with every URL and today's `lastmod`. Pages use `site.css` only (no Tailwind build needed). B.Arch / B.Plan seats outside the IITs are kept out of rank comparisons because they close on Paper 2 ranks.
 
 ## Predictor (`predict.html` + `predict.js`)
 
